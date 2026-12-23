@@ -61,7 +61,7 @@ All 9 core statistical computations + robustness diagnostics are computed native
 ```text
 .
 ├── README.md                                          # Project documentation & run guide
-├── Project_Report_Student_Learning_Progress_ANOVA.pdf # Full publication-grade project report
+├── docs/Project_Report_Student_Learning_Progress_ANOVA.pdf # Full publication-grade project report
 ├── .gitignore
 ├── start_app.ps1                                      # 1-click PowerShell launcher (Windows)
 ├── start_app.bat                                      # 1-click Batch launcher (Windows)
@@ -147,7 +147,7 @@ npm run start -- -p 3000
 cd backend
 pytest -v
 ```
-Expected: **9/9 tests passed** (verifying `< 1e-6` F/p parity against `statsmodels.stats.anova.AnovaRM`, Mauchly's sphericity, Greenhouse-Geisser/Huynh-Feldt corrections, partial `η²`, Bonferroni post-hoc tests, Friedman agreement, finite JSON safety, and CSV upload error handling).
+Expected: **21 tests passed** (verifying `< 1e-6` F/p parity against `statsmodels.stats.anova.AnovaRM`, Mauchly's sphericity, Greenhouse-Geisser/Huynh-Feldt corrections, partial `η²`, Bonferroni post-hoc tests, Friedman agreement, finite JSON safety, and CSV upload error handling).
 
 ### Verify Frontend TypeScript & Production Build
 ```powershell
@@ -155,4 +155,5 @@ cd frontend
 npm run build
 ```
 Expected: **0 TypeScript errors, 0 ESLint warnings**.
+
 

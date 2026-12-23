@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local environment overrides & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db

@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #070C17;
+  color: #f1f5f9;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp architectural dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(7, 12, 23, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* KaTeX readability on dark navy surfaces */
+.katex-rendered .katex {
+  font-size: 1.02em;
+  color: #f1f5f9;
+}
+
+.katex-rendered .katex-display {
+  margin: 0.35em 0;
+}
+
+/* ============================================================================
+   PRINT-READY ACADEMIC REPORT MODE
+   Converts dark navy engineering surfaces into crisp white academic report
+   ============================================================================ */
+@media print {
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+
+  :root {
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  .surface-card {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  th,
+  td,
+  p,
+  li,
+  span,
+  blockquote {
+    color: #0f172a !important;
+    text-shadow: none !important;
+  }
+
+  blockquote {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+  }
+
+  thead tr {
+    border-bottom: 1.5px solid #475569 !important;
+  }
+
+  tbody tr {
+    background: transparent !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .katex-rendered .katex {
+    color: #0f172a !important;
+  }
+}
+
+/* Shared glass surfaces and controls */
+@media screen {
+  .surface-card {
+    background-image: linear-gradient(125deg, rgba(128,190,255,.055), transparent 52%, rgba(45,212,191,.025));
+    backdrop-filter: blur(14px) saturate(120%);
+    box-shadow: inset 0 1px rgba(214,240,255,.055), 0 8px 24px rgba(2,8,23,.12);
+  }
+  .surface-card .glass-icon, .glass-number,
+  .surface-card :is(.h-9.w-9,.h-7.w-7).border:has(>svg.lucide) {
+    background-image: linear-gradient(145deg,rgba(190,227,255,.14),rgba(84,169,255,.045) 56%,rgba(56,189,248,.13));
+    box-shadow: inset 0 1px 1px #ffffff26, inset 0 -2px 5px #0369a11f, 0 2px 6px #02061730;
+  }
+  .surface-card .glass-icon, .glass-number {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #7dd3fc50;
+    border-radius: 9px;
+    color: #9cdfff;
+    background-color: #2563eb12;
+  }
+  .glass-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font: 600 14px var(--font-ibm-plex-mono),monospace;
+  }
+  .study .glass-number { width: 24px; height: 24px; font-size: 12px; }
+  .study header button:has(.glass-icon), .study .steps button { padding: 5px 10px 5px 5px; }
+  .study header button[aria-pressed=true] .glass-icon,
+  .study button[aria-pressed=true] .glass-number,
+  .step-toggle[aria-expanded=true] .glass-number {
+    border-color: #5eead490;
+    background-color: #14b8a633;
+    color: #99f6e4;
+  }
+  .study header strong { font-size: 16px; font-family: var(--font-space-grotesk),sans-serif; }
+  .study header button.glass-icon:hover { background-color: #38bdf82b; }
+  .study header button.glass-icon { width: 34px; padding: 0; }
+  #lecture-steps :is(button,summary):focus-visible { outline: 2px solid #7dd3fc; outline-offset: 1px; }
+  .step-work { display:grid; grid-template-rows:0fr; visibility:hidden; }
+  .step-work[aria-hidden=false] { grid-template-rows:1fr; visibility:visible; }
+  .analysis-tools button[aria-expanded=true] .chevron, .step-toggle[aria-expanded=true] .chevron { transform: rotate(180deg); }
+  @media (prefers-reduced-motion:no-preference) {
+    .step-work { transition: grid-template-rows .24s ease, visibility .24s; }
+    #lecture-steps .chevron { transition: transform .22s; }
+  }
+  @media (max-width:640px) {
+    .step-toggle > span:nth-child(2) { flex-direction:column; align-items:flex-start; }
+    .study header { align-items:flex-start; flex-wrap:nowrap; }
+    .study header nav:first-child { flex:1; }
+  }
+}
+@media print {
+  #lecture-steps .step-work { visibility:visible; display:block; color:#0f172a; }
+  #lecture-steps .step-work div { color:#0f172a; }
+  #lecture-steps.surface-card { break-inside:auto; }
+}
+@media screen {
+  .analysis-tools, .analysis-tools nav, .analysis-tools nav button {
+    display:flex; align-items:center; gap:8px;
+  }
+  .analysis-tools { justify-content:space-between; padding:10px 16px; }
+  .analysis-tools nav { flex-wrap:wrap; }
+  .analysis-tools nav button {
+    border-radius:10px; padding:5px 10px 5px 5px;
+    color:#c8d9eb; border:1px solid transparent;
+    font-size:14px; font-weight:600;
+  }
+  .analysis-tools button:hover { background-color:#38bdf816; color:white; }
+  .analysis-tools nav button[aria-expanded=true] {
+    background:linear-gradient(110deg,#0284c730,#38bdf810);
+    border-color:#7dd3fc50; color:#b7ecff;
+  }
+  .analysis-tools button[aria-expanded=true] .glass-icon {
+    color:#99f6e4; background-color:#14b8a633; border-color:#5eead490;
+  }
+  #lecture-steps .analysis-detail {
+    background:transparent; border:0; border-top:1px solid #94a3b832;
+    border-radius:0; box-shadow:none;
+  }
+  .analysis-detail .parts button[aria-pressed=true] {
+    background:linear-gradient(135deg,#0284c72a,#38bdf80c); border-color:#7dd3fc75;
+  }
+  .analysis-detail .bar button { box-shadow: inset 0 2px 0 #ffffff40, inset 0 -10px 20px #02061722; }
+  #lecture-steps:fullscreen, #lecture-steps[data-overlay=true] {
+    position:fixed; inset:0; z-index:100; overflow:auto; border:0; border-radius:0;
+    background:radial-gradient(ellipse at 20% 0%,#112d46,transparent 65%),#070e1c;
+    padding:2vh max(1.5vw, calc(50vw - 670px));
+  }
+  #lecture-steps:is(:fullscreen,[data-overlay=true]) .analysis-tools {
+    position:sticky; top:0; z-index:3; background:#091526e8; backdrop-filter:blur(18px);
+    border-bottom:1px solid #7dd3fc33; margin-bottom:12px;
+  }
+  @media (max-width:850px) {
+    .analysis-tools { align-items:flex-start; padding:8px; }
+    .analysis-tools nav { flex:1; gap:3px; }
+    .analysis-tools nav button { width:100%; font-size:13px; }
+    .analysis-tools .chevron { margin-left:auto; }
+    #lecture-steps:is(:fullscreen,[data-overlay=true]) .analysis-tools { position:static; }
+  }
+}
